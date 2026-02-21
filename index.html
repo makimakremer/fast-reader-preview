@@ -6,11 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Fast Reader</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/assets/index-DbthJyeR.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-aLstuhKI.css">
+  <script type="module" crossorigin src="/assets/index-CrU3csZa.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CfVJSHuc.css">
 </head>
 <body>
   <div class="app">
@@ -20,10 +17,10 @@
       <header class="topbar">
         <h1 class="topbar__title">Fast Reader</h1>
         <button id="theme-toggle" class="topbar__action" aria-label="Theme wechseln">
-          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
             <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
           </svg>
-          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
             <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
         </button>
@@ -31,45 +28,41 @@
 
       <main class="library">
         <section class="library__hero">
-          <p class="library__subtitle">Speed Reading f&uuml;r Texte & B&uuml;cher</p>
+          <p class="library__subtitle">Speed Reading für Texte & Bücher</p>
         </section>
 
         <section class="library__actions">
-          <!-- File Import -->
           <button id="open-file-btn" class="action-card">
             <div class="action-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/>
               </svg>
             </div>
             <div class="action-card__text">
-              <span class="action-card__label">Datei &ouml;ffnen</span>
+              <span class="action-card__label">Datei öffnen</span>
               <span class="action-card__hint">EPUB, PDF oder TXT</span>
             </div>
+            <svg class="action-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
           <input type="file" id="file-input" accept=".epub,.pdf,.txt,.text" hidden>
 
-          <!-- Text Input Toggle -->
           <button id="toggle-text-input" class="action-card">
             <div class="action-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
                 <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
               </svg>
             </div>
             <div class="action-card__text">
               <span class="action-card__label">Text eingeben</span>
-              <span class="action-card__hint">Text direkt einf&uuml;gen</span>
+              <span class="action-card__hint">Text direkt einfügen</span>
             </div>
+            <svg class="action-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </section>
 
         <!-- Collapsible Text Input -->
         <section id="text-input-section" class="library__text-input" hidden>
-          <textarea
-            id="text-input"
-            placeholder="F&uuml;ge deinen Text hier ein..."
-            rows="6"
-          ></textarea>
+          <textarea id="text-input" placeholder="Füge deinen Text hier ein..." rows="6"></textarea>
           <div class="library__text-actions">
             <button id="load-text" class="btn btn--primary">Lesen starten</button>
             <button id="cancel-text" class="btn btn--ghost">Abbrechen</button>
@@ -87,20 +80,20 @@
     <!-- ========== READER VIEW ========== -->
     <div id="reader-view" class="view">
       <header class="topbar topbar--reader">
-        <button id="back-btn" class="topbar__action" aria-label="Zur&uuml;ck">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button id="back-btn" class="topbar__action" aria-label="Zurück">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
         </button>
         <span id="reader-title" class="topbar__title topbar__title--small">Fast Reader</span>
         <button id="reader-settings-btn" class="topbar__action" aria-label="Einstellungen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
             <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
           </svg>
         </button>
       </header>
 
-      <!-- Settings Panel (hidden by default) -->
+      <!-- Settings Panel -->
       <div id="settings-panel" class="settings-panel" hidden>
         <div class="settings-panel__content">
           <label class="setting">
@@ -111,11 +104,11 @@
             </div>
           </label>
           <label class="setting">
-            <span class="setting__label">Schriftgr&ouml;&szlig;e</span>
+            <span class="setting__label">Schriftgröße</span>
             <div class="setting__control">
               <button id="font-decrease" class="btn btn--icon-sm" aria-label="Kleiner">A-</button>
               <span id="font-size-display" class="setting__value">100%</span>
-              <button id="font-increase" class="btn btn--icon-sm" aria-label="Gr&ouml;&szlig;er">A+</button>
+              <button id="font-increase" class="btn btn--icon-sm" aria-label="Größer">A+</button>
             </div>
           </label>
         </div>
@@ -133,23 +126,22 @@
           <div class="rsvp__focus-line"></div>
         </div>
 
-        <!-- Chapter Nav (for EPUB) -->
+        <!-- Chapter Nav -->
         <div id="chapter-nav" class="chapter-nav" hidden>
           <button id="prev-chapter" class="btn btn--ghost btn--sm" aria-label="Vorheriges Kapitel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>
             Kap.
           </button>
           <span id="chapter-display" class="chapter-nav__title">Kapitel 1</span>
-          <button id="next-chapter" class="btn btn--ghost btn--sm" aria-label="N&auml;chstes Kapitel">
+          <button id="next-chapter" class="btn btn--ghost btn--sm" aria-label="Nächstes Kapitel">
             Kap.
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
       </main>
 
       <!-- Bottom Controls -->
       <footer class="reader-controls">
-        <!-- Progress -->
         <div class="progress">
           <div class="progress__bar">
             <div id="progress-bar" class="progress__fill"></div>
@@ -160,24 +152,14 @@
           </div>
         </div>
 
-        <!-- Speed -->
         <div class="speed">
-          <input
-            type="range"
-            id="speed-slider"
-            min="100"
-            max="800"
-            step="25"
-            value="300"
-            aria-label="Lesegeschwindigkeit"
-          >
+          <input type="range" id="speed-slider" min="100" max="800" step="25" value="300" aria-label="Lesegeschwindigkeit">
           <span id="speed-display" class="speed__value">300 WPM</span>
         </div>
 
-        <!-- Playback -->
         <div class="playback">
-          <button id="skip-back" class="playback__btn" aria-label="10 W&ouml;rter zur&uuml;ck">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button id="skip-back" class="playback__btn" aria-label="10 Wörter zurück">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
               <polygon points="19 20 9 12 19 4"/><line x1="5" y1="19" x2="5" y2="5"/>
             </svg>
           </button>
@@ -189,13 +171,13 @@
               <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
             </svg>
           </button>
-          <button id="skip-forward" class="playback__btn" aria-label="10 W&ouml;rter vor">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button id="skip-forward" class="playback__btn" aria-label="10 Wörter vor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
               <polygon points="5 4 15 12 5 20"/><line x1="19" y1="5" x2="19" y2="19"/>
             </svg>
           </button>
           <button id="restart" class="playback__btn" aria-label="Neustart">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
               <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
             </svg>
           </button>
